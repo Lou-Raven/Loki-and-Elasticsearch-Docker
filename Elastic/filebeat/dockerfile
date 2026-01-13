@@ -1,0 +1,15 @@
+# Use the official Filebeat image as the base
+FROM docker.elastic.co/beats/filebeat:8.9.0
+
+# Copy local config file into the image.
+# This file will be owned by root:root by default.
+COPY filebeat.yml /usr/share/filebeat/filebeat.yml
+
+# Temporarily switch to the root user to change file permissions
+USER root
+
+# Set the correct permissions on the config file
+RUN chmod go-w /usr/share/filebeat/filebeat.yml
+
+# Switch back to the non-root 'filebeat' user for security
+USER filebeat
